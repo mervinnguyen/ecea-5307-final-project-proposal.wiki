@@ -1,6 +1,7 @@
 # Project Schedule
 
-**Project:** Raspberry Pi 5B RTC Monitoring Appliance  
+**Project:** Raspberry Pi 5B RTC Monitoring Appliance 
+**Project board:** [RTC Monitoring Appliance (https://github.com/users/mervinnguyen/projects/3) 
 **Owner:** Mervin Nguyen (individual project)  
 **Effort target:** 36 hours total, 12 hours per sprint  
 **Status:** Proposed; update issue status and actual effort on the GitHub
@@ -12,7 +13,7 @@ before submission.
 
 | Sprint | Planned effort | Issues | Sprint outcome |
 |---|---:|---|---|
-| 1 — Bootable foundation and RTC | 12 h | S1-1, S1-2, S1-3 | Pi 5B boots a reproducible Buildroot image; selected RTC is detected and validated. |
+| 1 — Bootable foundation and RTC | 12 h | [S1-1](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/1), [S1-2](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/2), [S1-3](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/3) | Pi 5B boots a reproducible Buildroot image; selected RTC is detected and validated. |
 | 2 — Monitor and persistent records | 12 h | S2-1, S2-2 | Packaged monitor reports health data and persists timestamped records. |
 | 3 — Reliability, validation, and release | 12 h | S3-1, S3-2 | Reboot/offline behavior is tested; documentation and final evidence are complete. |
 
