@@ -16,28 +16,31 @@ network-facing dashboard.
 ### High-level design
 
 ```text
-                  Ethernet / Wi-Fi (optional)
-                              |
-  RTC backup battery          v
-          |            +---------------+
-          +-- I2C ---->| Raspberry Pi 5B |
-                       | Buildroot Linux |
-                       +-------+-------+
-                               |
-                  +------------+-------------+
-                  |                          |
-           /dev/rtc0 + kernel          Health monitor
-              RTC driver              C userspace service
-                  |                          |
-                  +--------------------------+
-                               |
-                     Persistent SD storage
-                       /data/health.log
+       Backup battery
+             |
+             v
+       +-----------+       I2C (SDA/SCL)       +------------------+
+       | RTC module| <------------------------> | Raspberry Pi 5B  |
+       +-----------+                            | Buildroot Linux  |
+                                                +--------+---------+
+                                                         |
+                      +----------------------------------+------------------+
+                      |                                                     |
+                 /dev/rtc0                                           Health monitor
+              Linux RTC driver                                      C userspace service
+                                                                            |
+                                                               Persistent SD storage
+                                                                 /data/health.log
+
+       Ethernet / Wi-Fi (optional) ---------------------------> Raspberry Pi 5B
 ```
 
-The exact RTC module and its bus/driver details must be confirmed before
-implementation. The design assumes it is supported by the selected Linux
-kernel and can be exposed through the Linux RTC subsystem as `/dev/rtc0`.
+The RTC module model will be selected during Sprint 1. It must have a
+Linux-supported RTC driver, a documented I2C interface, and safe electrical
+compatibility with the Raspberry Pi 5B GPIO voltage levels. Its backup
+battery powers the RTC module; the module connects to the Pi over I2C. The
+selected driver and any required device-tree configuration will be verified
+before integration. The intended Linux interface is `/dev/rtc0`.
 
 ## Build system
 
@@ -52,7 +55,8 @@ implementation.
 
 - Raspberry Pi 5B
 - microSD card for boot and persistent health data
-- External RTC module with backup battery; exact part number to be confirmed
+- External I2C RTC module with backup battery; select a module with a
+  Linux-supported driver and Pi-compatible logic levels during Sprint 1
 - Stable Pi 5 power supply
 - Ethernet or Wi-Fi for optional network-status reporting and development
 
@@ -105,11 +109,11 @@ The project is complete when:
 ## Source-code organization
 
 The source, Buildroot external-tree configuration, scripts, and documentation
-will be kept together in the individual final-project repository. No separate
-component repositories are planned. The GitHub Projects board will track the
-issues listed in the [schedule](Schedule.md). The correct final-project
-repository and board URLs will be added after they are created; this
-coursework repository is not assumed to be that project repository.
+will be kept together in the
+[individual final-project repository](https://github.com/mervinnguyen/ecea-5307-final-project-proposal).
+No separate component repositories are planned. The public
+[GitHub Projects board](https://github.com/users/mervinnguyen/projects/3)
+will track the issues listed in the [schedule](Schedule).
 
 ## Project member and role
 
@@ -119,8 +123,6 @@ implementation, testing, and documentation.
 
 ## Schedule
 
-[Project Schedule](Schedule)
-
 See [Schedule](Schedule.md) for the three-sprint plan and Sprint 1 issue
-definitions. Once the public GitHub Project board is created, its link should
-replace this relative link in the published Project Overview wiki page.
+definitions, current status, and links to the project issues and board.
+
