@@ -119,6 +119,8 @@ implementation, testing, and documentation.
 
 ## Schedule
 
+[Project Schedule](Schedule)
+
 See [Schedule](Schedule.md) for the three-sprint plan and Sprint 1 issue
 definitions. Once the public GitHub Project board is created, its link should
 replace this relative link in the published Project Overview wiki page.
