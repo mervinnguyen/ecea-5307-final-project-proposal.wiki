@@ -1,21 +1,16 @@
 # Project Schedule
 
-**Project:** Raspberry Pi 5B RTC Monitoring Appliance 
-**Project board:** [RTC Monitoring Appliance (https://github.com/users/mervinnguyen/projects/3) 
+**Project:** Raspberry Pi 5B RTC Monitoring Appliance  
 **Owner:** Mervin Nguyen (individual project)  
 **Effort target:** 36 hours total, 12 hours per sprint  
-**Status:** Proposed; update issue status and actual effort on the GitHub
-Projects board during implementation.
+**Project board:** [RTC Monitoring Appliance](https://github.com/users/mervinnguyen/projects/3)  
+**Status:** Proposed; update issue status and actual effort on the project board.
 
-The issue IDs below are temporary labels. Create corresponding GitHub issues,
-assign them to the project board, and replace the labels with issue links
-before submission.
-
-| Sprint | Planned effort | Issues | Sprint outcome |
+| Sprint | Planned effort | Issues and status | Sprint outcome |
 |---|---:|---|---|
-| 1 — Bootable foundation and RTC | 12 h | [S1-1](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/1), [S1-2](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/2), [S1-3](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/3) | Pi 5B boots a reproducible Buildroot image; selected RTC is detected and validated. |
-| 2 — Monitor and persistent records | 12 h | S2-1, S2-2 | Packaged monitor reports health data and persists timestamped records. |
-| 3 — Reliability, validation, and release | 12 h | S3-1, S3-2 | Reboot/offline behavior is tested; documentation and final evidence are complete. |
+| 1 — Bootable foundation and RTC | 12 h | [S1-1](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/1) — Todo; [S1-2](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/2) — Todo; [S1-3](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/3) — Todo | Pi 5B boots a reproducible Buildroot image; selected RTC is detected and validated. |
+| 2 — Monitor and persistent records | 12 h | S2-1, S2-2 — Planned | Packaged monitor reports health data and persists timestamped records. |
+| 3 — Reliability, validation, and release | 12 h | S3-1, S3-2 — Planned | Reboot/offline behavior is tested; documentation and final evidence are complete. |
 
 ## Sprint 1 issue definitions
 
@@ -23,7 +18,7 @@ before submission.
 
 **Effort:** 4 h  
 **Depends on:** None  
-**Status:** Not started
+**Status:** Todo
 
 **Definition of Done**
 
@@ -40,12 +35,13 @@ before submission.
 
 **Effort:** 4 h  
 **Depends on:** S1-1  
-**Status:** Not started
+**Status:** Todo
 
 **Definition of Done**
 
-- Record the RTC manufacturer/model, electrical interface, and backup-power
-  arrangement.
+- Select and record the RTC manufacturer/model, electrical interface, and
+  backup-power arrangement. Verify that its I2C logic levels are compatible
+  with the Pi and that Linux support exists for its RTC chip.
 - Confirm the selected kernel driver and any required device-tree setting
   for that exact module.
 - Enable the required kernel and Buildroot configuration and rebuild the
@@ -53,13 +49,14 @@ before submission.
 - On the target, show the RTC device is present and readable through the
   Linux RTC interface; document the commands and observed output.
 - If the module is not supported by the selected kernel, document the
-  blocker and a feasible supported-module or driver path before proceeding.
+  blocker and select a feasible supported module or document a driver path
+  before proceeding.
 
 ### S1-3 — Verify RTC time survives power-off
 
 **Effort:** 4 h  
 **Depends on:** S1-2  
-**Status:** Not started
+**Status:** Todo
 
 **Definition of Done**
 
@@ -140,3 +137,4 @@ before submission.
   configuration and source files.
 - Update issue statuses, actual effort, and the top-level schedule; resolve
   or explain every blocker.
+
