@@ -2,11 +2,11 @@
 
 ## Project goals and motivation
 
-This project will produce a headless embedded-Linux appliance that boots on a
-Raspberry Pi 5B, reads time from the onboard hardware real-time clock (RTC),
-and records a small set of system-health measurements with useful timestamps. It will
-demonstrate a reproducible Buildroot image, board-specific configuration,
-hardware integration, and a maintainable userspace service.
+This project produces a headless embedded-Linux appliance for a Raspberry Pi
+5B. It reads time from the onboard hardware real-time clock (RTC) and records
+system-health measurements with timestamps. It demonstrates a reproducible
+Buildroot image, board-specific configuration, hardware integration, and a
+maintainable userspace service.
 
 The appliance is intended to remain useful when network time is unavailable:
 while the Pi remains powered, the RTC provides a time source across software
@@ -31,18 +31,18 @@ first milestone is a reliable local monitor, not a network-facing dashboard.
 
 The project uses the Raspberry Pi 5B's built-in RTC, exposed by the Linux RTC
 subsystem as `/dev/rtc0`. No external RTC module or backup battery is used,
-so the RTC keeps time only while the Pi has power. The kernel driver and any
-required device-tree configuration for the onboard RTC will be verified in
-Sprint 1. Time is set while the system is running (for example from the
-network or manually) and validated across reboots. Time retention across a
-complete power loss is out of scope and is documented as a limitation.
+so the RTC is not expected to retain time after complete power removal. The
+kernel driver, device-tree configuration, and RTC behavior still require
+verification on the Pi 5B. Time is intended to be set while the system is
+running (for example from the network or manually) and validated across
+software reboots. Time retention across a complete power loss is out of scope.
 
 ## Build system
 
-Buildroot 2026.08 will produce the cross-compiled Linux image, root filesystem,
-and boot artifacts. The configuration starts from the Raspberry Pi 5 board
-support and will add the RTC configuration, monitor application, and startup
-integration.
+Buildroot 2026.08 produces the cross-compiled Linux image, root filesystem,
+and boot artifacts. The checked-in configuration starts from Raspberry Pi 5
+board support and includes the health monitor external-tree package and
+BusyBox startup integration.
 
 ## Hardware platform
 
@@ -79,11 +79,11 @@ application and Buildroot integration will be written for this project.
 
 ## Planned implementation and completion criteria
 
-The monitor will be a small C application packaged through a Buildroot
-external tree. It will report the RTC/system time, uptime, memory use, root or
-data filesystem use, and network-link state when available. A startup service
-will periodically append records to persistent storage. It will not expose a
-remote control interface.
+The monitor is a small C application packaged through a Buildroot external
+tree. It reports RTC/system time, uptime, memory use, `/data` filesystem use,
+and network-link state when available. A BusyBox init service periodically
+appends records to `/data/health.log` on the SD-card root filesystem. It does
+not expose a remote control interface.
 
 ### Implementation status
 
@@ -92,6 +92,9 @@ BusyBox startup script included. Host smoke tests verify one-shot output,
 log appending, explicit unavailable metrics, and invalid-interval handling.
 Booting on the Raspberry Pi 5B, reading its onboard RTC, and testing log
 persistence across reboot remain pending until the hardware is available.
+The image build, monitor package, and startup/logging implementation are
+tracked as complete in issues #1, #4, and #5; target validation is tracked in
+issues #6 and #7. Final evidence/documentation is tracked in open issue #8.
 
 The project is complete when:
 

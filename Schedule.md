@@ -4,13 +4,13 @@
 **Owner:** Mervin Nguyen (individual project)  
 **Effort target:** 36 hours total, 12 hours per sprint  
 **Project board:** [RTC Monitoring Appliance](https://github.com/users/mervinnguyen/projects/3)  
-**Status:** In progress; update issue status and actual effort on the project board.
+**Status:** In progress; issue states reflect the current implementation and Pi-access blocker. Actual hours must be entered by the owner.
 
 | Sprint | Planned effort | Issues and status | Sprint outcome |
 |---|---:|---|---|
-| 1 — Build foundation and start RTC integration | 12 h | [S1-1](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/1) — Closed (image build/config complete); [S1-2](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/2) — Blocked pending target boot; [S1-3](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/3) — Blocked on S1-2 | Reproducible image built; hardware validation carries forward in issue #6. |
+| 1 — Build foundation and start RTC integration | 12 h | [S1-1](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/1) — Closed (image build/config complete); [S1-2](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/2) — Open, blocked on target boot; [S1-3](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/3) — Open, blocked on S1-2 | Reproducible image built; hardware validation carries forward in issue #6. |
 | 2 — Monitor and persistent records | 12 h | [S2-1](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/4), [S2-2](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/5) — Closed (implementation/package scope); target checks carried forward | Monitor and startup service included in the generated image; target validation is assigned to Sprint 3. |
-| 3 — Reliability, validation, and release | 12 h | [S3-1](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/7), [S3-2](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/8) — Todo | Validate on the Pi, then complete reproducibility, documentation, and final evidence. |
+| 3 — Reliability, validation, and release | 12 h | [S3-1](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/7) — Open, blocked on Pi access; [S3-2](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/8) — Open, depends on S3-1 | Pi validation, then final reproducibility, documentation, and release evidence. |
 
 ## Sprint 1 issue definitions
 
@@ -18,7 +18,7 @@
 
 **Effort:** 4 h  
 **Depends on:** None  
-**Status:** Todo
+**Status:** Closed
 
 **Definition of Done**
 
@@ -38,7 +38,7 @@ test and target version capture are tracked separately in [issue #6](https://git
 
 **Effort:** 4 h  
 **Depends on:** S1-1  
-**Status:** Todo
+**Status:** Blocked pending Pi boot/RTC verification
 
 **Definition of Done**
 
@@ -59,7 +59,7 @@ and read the RTC on the target. This follows the image boot check in
 
 **Effort:** 4 h  
 **Depends on:** S1-2  
-**Status:** Todo
+**Status:** Blocked pending Pi access
 
 **Definition of Done**
 
@@ -134,7 +134,7 @@ retention across target reboot are carried forward to
 
 **Effort:** 7 h  
 **Depends on:** S2-2, S1-2, S1-3, and #6
-**Status:** Not started
+**Status:** Blocked pending Pi access
 
 **Definition of Done**
 
@@ -149,7 +149,7 @@ retention across target reboot are carried forward to
 
 **Effort:** 5 h  
 **Depends on:** S3-1  
-**Status:** Not started
+**Status:** Blocked pending S3-1 target evidence
 
 **Definition of Done**
 
@@ -160,3 +160,7 @@ retention across target reboot are carried forward to
   configuration and source files.
 - Update issue statuses, actual effort, and the top-level schedule; resolve
   or explain every blocker.
+
+**Progress:** Build and host-test evidence is documented. A fresh-output
+directory build and Pi-only evidence remain pending. Actual effort is not
+estimated here; enter the hours spent on the project in the issue/board.
