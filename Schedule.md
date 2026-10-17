@@ -9,8 +9,8 @@
 | Sprint | Planned effort | Issues and status | Sprint outcome |
 |---|---:|---|---|
 | 1 — Build foundation and start RTC integration | 12 h | [S1-1](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/1) — Closed (image build/config complete); [S1-2](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/2) — Blocked pending target boot; [S1-3](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/3) — Blocked on S1-2 | Reproducible image built; hardware validation carries forward in issue #6. |
-| 2 — Monitor and persistent records | 12 h | [S2-1](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/4) — Implemented; target validation pending; [S2-2](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/5) — Service packaged; reboot/persistence validation pending | Monitor and startup service included in the generated image; hardware tests remain. |
-| 3 — Reliability, validation, and release | 12 h | S3-1, S3-2 — Planned | Reboot/offline behavior is tested; documentation and final evidence are complete. |
+| 2 — Monitor and persistent records | 12 h | [S2-1](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/4), [S2-2](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/5) — Closed (implementation/package scope); target checks carried forward | Monitor and startup service included in the generated image; target validation is assigned to Sprint 3. |
+| 3 — Reliability, validation, and release | 12 h | [S3-1](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/7), [S3-2](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/8) — Todo | Validate on the Pi, then complete reproducibility, documentation, and final evidence. |
 
 ## Sprint 1 issue definitions
 
@@ -88,7 +88,7 @@ available. RTC validation in S1-2 depends on confirming the image boots.
 
 **Effort:** 7 h  
 **Depends on:** S1-1  
-**Status:** In progress; target validation pending
+**Status:** Closed; target runtime validation carried forward
 
 **Definition of Done**
 
@@ -103,14 +103,15 @@ available. RTC validation in S1-2 depends on confirming the image boots.
 
 **Progress:** The C application is implemented in the Buildroot external tree,
 cross-compiled into the image, and host-smoke-tested. It reports unavailable
-RTC/filesystem readings explicitly and can append records. Validation on the
-Pi 5B remains pending.
+RTC/filesystem readings explicitly and can append records. The implementation
+scope is complete; validation on the Pi 5B is carried forward to
+[issue #7](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/7).
 
 ### [S2-2 — Add startup service and persistent health log](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/5)
 
 **Effort:** 5 h  
 **Depends on:** S2-1, S1-3  
-**Status:** In progress; reboot/persistence validation pending
+**Status:** Closed; Pi boot/persistence validation carried forward
 
 **Definition of Done**
 
@@ -124,28 +125,27 @@ Pi 5B remains pending.
 
 **Progress:** The BusyBox init script and 60-second append-to-`/data/health.log`
 configuration are included in the generated image. Boot startup and record
-retention across target reboot remain pending Pi access.
+retention across target reboot are carried forward to
+[issue #7](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/7).
 
 ## Sprint 3 issue definitions
 
-### S3-1 — Validate cold-boot, offline, and recovery behavior
+### [S3-1 — Validate Pi 5B RTC, monitor startup, and persistent logging](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/7)
 
 **Effort:** 7 h  
-**Depends on:** S2-2  
+**Depends on:** S2-2, S1-2, S1-3, and #6
 **Status:** Not started
 
 **Definition of Done**
 
-- Run documented tests for a normal reboot, a cold boot without network, and
-  a boot when the RTC is unreadable.
-- Confirm the monitor reports RTC or time problems explicitly and does not
-  silently claim valid time.
-- Confirm missing network connectivity does not prevent local monitoring and
-  logging.
-- Record test results and resolve project defects that prevent the Sprint 1
-  and Sprint 2 completion criteria.
+- Boot the image on the Raspberry Pi 5B and record kernel and userspace versions.
+- Verify the onboard RTC is readable and initializes time across a software
+  reboot without network access; document the no-battery power-loss limitation.
+- Verify monitor startup, health output, and persistent log append across a
+  reboot; record the observed results.
+- Fix and retest any target failures. Hardware access is currently pending.
 
-### S3-2 — Complete reproducibility and project documentation
+### [S3-2 — Complete reproducibility, documentation, and release evidence](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/8)
 
 **Effort:** 5 h  
 **Depends on:** S3-1  
