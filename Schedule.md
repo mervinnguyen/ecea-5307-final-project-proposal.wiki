@@ -10,7 +10,7 @@
 |---|---:|---|---|
 | 1 — Build foundation and start RTC integration | 12 h | [S1-1](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/1) — Closed (image build/config complete); [S1-2](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/2) — Open, blocked on target boot; [S1-3](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/3) — Open, blocked on S1-2 | Reproducible image built; hardware validation carries forward in issue #6. |
 | 2 — Monitor and persistent records | 12 h | [S2-1](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/4), [S2-2](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/5) — Closed (implementation/package scope); target checks carried forward | Monitor and startup service included in the generated image; target validation is assigned to Sprint 3. |
-| 3 — Reliability, validation, and release | 12 h | [S3-1](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/7) — Open, blocked on Pi access; [S3-2](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/8) — Open, depends on S3-1 | Pi validation, then final reproducibility, documentation, and release evidence. |
+| 3 — Reliability, validation, and release | 12 h | [S3-1](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/7) — Open, blocked on Pi access; [S3-2](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/8) — Open, depends on S3-1 | Clean build passed; Pi validation, final target evidence, and release remain. |
 
 ## Sprint 1 issue definitions
 
@@ -161,6 +161,7 @@ retention across target reboot are carried forward to
 - Update issue statuses, actual effort, and the top-level schedule; resolve
   or explain every blocker.
 
-**Progress:** Build and host-test evidence is documented. A fresh-output
-directory build and Pi-only evidence remain pending. Actual effort is not
-estimated here; enter the hours spent on the project in the issue/board.
+**Progress:** The documented configuration built successfully from a fresh
+output directory and generated the image with the monitor package. Build and
+host-test evidence is documented. Pi-only evidence remains pending; enter
+actual effort in the issue/board.

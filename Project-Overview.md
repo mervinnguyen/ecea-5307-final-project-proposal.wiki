@@ -90,6 +90,8 @@ not expose a remote control interface.
 The Buildroot 2026.08 image builds successfully with the C health monitor and
 BusyBox startup script included. Host smoke tests verify one-shot output,
 log appending, explicit unavailable metrics, and invalid-interval handling.
+The documented configuration also built successfully from a fresh output
+directory, producing a 153 MiB SD-card image with the monitor package.
 Booting on the Raspberry Pi 5B, reading its onboard RTC, and testing log
 persistence across reboot remain pending until the hardware is available.
 The image build, monitor package, and startup/logging implementation are
