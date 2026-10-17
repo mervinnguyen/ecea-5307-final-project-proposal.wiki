@@ -9,7 +9,7 @@
 | Sprint | Planned effort | Issues and status | Sprint outcome |
 |---|---:|---|---|
 | 1 — Bootable foundation and RTC | 12 h | [S1-1](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/1) — Build complete; Pi boot test pending; [S1-2](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/2) — Blocked on target access; [S1-3](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/3) — Blocked on target access | Reproducible image built; Pi boot and onboard RTC target validation remain. |
-| 2 — Monitor and persistent records | 12 h | [S2-1](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/4), [S2-2](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/5) — Todo | Packaged monitor reports health data and persists timestamped records. |
+| 2 — Monitor and persistent records | 12 h | [S2-1](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/4) — Implemented; target validation pending; [S2-2](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/5) — Service packaged; reboot/persistence validation pending | Monitor and startup service included in the generated image; hardware tests remain. |
 | 3 — Reliability, validation, and release | 12 h | S3-1, S3-2 — Planned | Reboot/offline behavior is tested; documentation and final evidence are complete. |
 
 ## Sprint 1 issue definitions
@@ -82,7 +82,7 @@ full power loss is explicitly outside scope.
 
 **Effort:** 7 h  
 **Depends on:** S1-1  
-**Status:** Not started
+**Status:** In progress; target validation pending
 
 **Definition of Done**
 
@@ -95,11 +95,16 @@ full power loss is explicitly outside scope.
 - Missing optional network state must be reported clearly and must not stop
   the monitor.
 
+**Progress:** The C application is implemented in the Buildroot external tree,
+cross-compiled into the image, and host-smoke-tested. It reports unavailable
+RTC/filesystem readings explicitly and can append records. Validation on the
+Pi 5B remains pending.
+
 ### [S2-2 — Add startup service and persistent health log](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/5)
 
 **Effort:** 5 h  
 **Depends on:** S2-1, S1-3  
-**Status:** Not started
+**Status:** In progress; reboot/persistence validation pending
 
 **Definition of Done**
 
@@ -110,6 +115,10 @@ full power loss is explicitly outside scope.
   records are appended.
 - Document the log format, interval, storage location, and behavior if
   storage cannot be written.
+
+**Progress:** The BusyBox init script and 60-second append-to-`/data/health.log`
+configuration are included in the generated image. Boot startup and record
+retention across target reboot remain pending Pi access.
 
 ## Sprint 3 issue definitions
 

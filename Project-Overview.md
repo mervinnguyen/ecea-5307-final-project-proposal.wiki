@@ -85,6 +85,14 @@ data filesystem use, and network-link state when available. A startup service
 will periodically append records to persistent storage. It will not expose a
 remote control interface.
 
+### Implementation status
+
+The Buildroot 2026.08 image builds successfully with the C health monitor and
+BusyBox startup script included. Host smoke tests verify one-shot output,
+log appending, explicit unavailable metrics, and invalid-interval handling.
+Booting on the Raspberry Pi 5B, reading its onboard RTC, and testing log
+persistence across reboot remain pending until the hardware is available.
+
 The project is complete when:
 
 1. A documented Buildroot configuration builds the image reproducibly.
