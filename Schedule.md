@@ -8,13 +8,13 @@
 
 | Sprint | Planned effort | Issues and status | Sprint outcome |
 |---|---:|---|---|
-| 1 — Bootable foundation and RTC | 12 h | [S1-1](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/1) — Build complete; Pi boot test pending; [S1-2](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/2) — Blocked on target access; [S1-3](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/3) — Blocked on target access | Reproducible image built; Pi boot and onboard RTC target validation remain. |
+| 1 — Build foundation and start RTC integration | 12 h | [S1-1](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/1) — Closed (image build/config complete); [S1-2](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/2) — Blocked pending target boot; [S1-3](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/3) — Blocked on S1-2 | Reproducible image built; hardware validation carries forward in issue #6. |
 | 2 — Monitor and persistent records | 12 h | [S2-1](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/4) — Implemented; target validation pending; [S2-2](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/5) — Service packaged; reboot/persistence validation pending | Monitor and startup service included in the generated image; hardware tests remain. |
 | 3 — Reliability, validation, and release | 12 h | S3-1, S3-2 — Planned | Reboot/offline behavior is tested; documentation and final evidence are complete. |
 
 ## Sprint 1 issue definitions
 
-### S1-1 — Establish reproducible Pi 5B Buildroot image
+### [S1-1 — Build reproducible Pi 5B Buildroot image](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/1)
 
 **Effort:** 4 h  
 **Depends on:** None  
@@ -24,17 +24,15 @@
 
 - Record the chosen Buildroot release and verify it includes Raspberry Pi 5
   support.
-- Configure and build a bootable image from a documented configuration.
-- Boot the image on the Raspberry Pi 5B and capture the kernel and userspace
-  version, boot result, and build command.
-- Store the configuration and build/flash instructions in the project
-  repository; do not commit generated image files unless repository policy
-  requires them.
+- Configure and successfully build the Raspberry Pi 5 image from a documented
+  configuration.
+- Store the configuration and build instructions in the project repository;
+  do not commit generated image files.
 
 **Progress:** Buildroot 2026.08 successfully generated `sdcard.img`; the
-configuration and build notes are saved in the project repository. The Pi
-boot test and target version capture are pending because the hardware is not
-currently available. Keep this issue open until that validation is complete.
+configuration, monitor code, and build notes are checked into the project
+repository. This build scope is complete and the issue is closed. The Pi boot
+test and target version capture are tracked separately in [issue #6](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/6).
 
 ### S1-2 — Identify and enable the onboard RTC
 
@@ -54,7 +52,8 @@ currently available. Keep this issue open until that validation is complete.
   the fix path before proceeding.
 
 **Progress:** Waiting for access to the Raspberry Pi 5B to verify `/dev/rtc0`
-and read the RTC on the target.
+and read the RTC on the target. This follows the image boot check in
+[issue #6](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/6).
 
 ### S1-3 — Verify RTC time persists across reboot
 
@@ -75,6 +74,13 @@ and read the RTC on the target.
 **Progress:** Waiting for target access to verify RTC time across a reboot
 without network access. No battery is installed, so time retention through a
 full power loss is explicitly outside scope.
+
+### Sprint 1 carry-over — Boot-test the Pi 5B image
+
+[Issue #6](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/6)
+tracks flashing and booting the generated image and recording the target
+kernel/userspace versions. It remains open until the Raspberry Pi 5B is
+available. RTC validation in S1-2 depends on confirming the image boots.
 
 ## Sprint 2 issue definitions
 
