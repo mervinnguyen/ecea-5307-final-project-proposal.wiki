@@ -4,12 +4,12 @@
 **Owner:** Mervin Nguyen (individual project)  
 **Effort target:** 36 hours total, 12 hours per sprint  
 **Project board:** [RTC Monitoring Appliance](https://github.com/users/mervinnguyen/projects/3)  
-**Status:** Proposed; update issue status and actual effort on the project board.
+**Status:** In progress; update issue status and actual effort on the project board.
 
 | Sprint | Planned effort | Issues and status | Sprint outcome |
 |---|---:|---|---|
-| 1 — Bootable foundation and RTC | 12 h | [S1-1](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/1) — Todo; [S1-2](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/2) — Todo; [S1-3](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/3) — Todo | Pi 5B boots a reproducible Buildroot image; selected RTC is detected and validated. |
-| 2 — Monitor and persistent records | 12 h | S2-1, S2-2 — Planned | Packaged monitor reports health data and persists timestamped records. |
+| 1 — Bootable foundation and RTC | 12 h | [S1-1](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/1) — Build complete; Pi boot test pending; [S1-2](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/2) — Blocked on target access; [S1-3](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/3) — Blocked on target access | Reproducible image built; Pi boot and onboard RTC target validation remain. |
+| 2 — Monitor and persistent records | 12 h | [S2-1](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/4), [S2-2](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/5) — Todo | Packaged monitor reports health data and persists timestamped records. |
 | 3 — Reliability, validation, and release | 12 h | S3-1, S3-2 — Planned | Reboot/offline behavior is tested; documentation and final evidence are complete. |
 
 ## Sprint 1 issue definitions
@@ -31,7 +31,12 @@
   repository; do not commit generated image files unless repository policy
   requires them.
 
-### S1-2 — Identify and enable the external RTC
+**Progress:** Buildroot 2026.08 successfully generated `sdcard.img`; the
+configuration and build notes are saved in the project repository. The Pi
+boot test and target version capture are pending because the hardware is not
+currently available. Keep this issue open until that validation is complete.
+
+### S1-2 — Identify and enable the onboard RTC
 
 **Effort:** 4 h  
 **Depends on:** S1-1  
@@ -39,20 +44,19 @@
 
 **Definition of Done**
 
-- Select and record the RTC manufacturer/model, electrical interface, and
-  backup-power arrangement. Verify that its I2C logic levels are compatible
-  with the Pi and that Linux support exists for its RTC chip.
-- Confirm the selected kernel driver and any required device-tree setting
-  for that exact module.
-- Enable the required kernel and Buildroot configuration and rebuild the
+- Confirm the kernel driver and device-tree setting that expose the Pi 5
+  onboard RTC in the selected Buildroot release, and record them.
+- Enable any required kernel and Buildroot configuration and rebuild the
   image.
-- On the target, show the RTC device is present and readable through the
-  Linux RTC interface; document the commands and observed output.
-- If the module is not supported by the selected kernel, document the
-  blocker and select a feasible supported module or document a driver path
-  before proceeding.
+- On the target, show `/dev/rtc0` is present and readable (for example with
+  `hwclock -r`); document the commands and observed output.
+- If the RTC is not exposed by the selected kernel, document the blocker and
+  the fix path before proceeding.
 
-### S1-3 — Verify RTC time survives power-off
+**Progress:** Waiting for access to the Raspberry Pi 5B to verify `/dev/rtc0`
+and read the RTC on the target.
+
+### S1-3 — Verify RTC time persists across reboot
 
 **Effort:** 4 h  
 **Depends on:** S1-2  
@@ -60,17 +64,21 @@
 
 **Definition of Done**
 
-- Set the RTC to a known time while the target is running.
-- Disconnect main power for at least five minutes while retaining RTC backup
-  power, then boot without network access.
-- Show that system time is initialized from the RTC and is within two minutes
-  of an independent reference at boot.
-- Record the test setup, commands, results, and any required time-setting
-  procedure in the project documentation.
+- Set the RTC to a known time while the target is running (`hwclock -w`).
+- Reboot without network access and show system time is initialized from the
+  RTC and is within two minutes of an independent reference.
+- Document that the onboard RTC has no backup battery and does not retain
+  time through a full power loss.
+- Record the test setup, commands, results, and time-setting procedure in the
+  project documentation.
+
+**Progress:** Waiting for target access to verify RTC time across a reboot
+without network access. No battery is installed, so time retention through a
+full power loss is explicitly outside scope.
 
 ## Sprint 2 issue definitions
 
-### S2-1 — Implement and package the system-health monitor
+### [S2-1 — Implement and package the system-health monitor](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/4)
 
 **Effort:** 7 h  
 **Depends on:** S1-1  
@@ -87,7 +95,7 @@
 - Missing optional network state must be reported clearly and must not stop
   the monitor.
 
-### S2-2 — Add startup service and persistent health log
+### [S2-2 — Add startup service and persistent health log](https://github.com/mervinnguyen/ecea-5307-final-project-proposal/issues/5)
 
 **Effort:** 5 h  
 **Depends on:** S2-1, S1-3  
@@ -114,7 +122,7 @@
 **Definition of Done**
 
 - Run documented tests for a normal reboot, a cold boot without network, and
-  a boot when the RTC is unavailable or unreadable.
+  a boot when the RTC is unreadable.
 - Confirm the monitor reports RTC or time problems explicitly and does not
   silently claim valid time.
 - Confirm missing network connectivity does not prevent local monitoring and
@@ -137,4 +145,3 @@
   configuration and source files.
 - Update issue statuses, actual effort, and the top-level schedule; resolve
   or explain every blocker.
-
